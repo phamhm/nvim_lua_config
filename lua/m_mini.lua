@@ -114,26 +114,26 @@ local m_mini = {
     }
     ) end
   },
-  {
-    'echasnovski/mini.files',
-    config = function()
-      require("mini.files").setup({
-        options = {
-          use_as_default_explorer = false
-        },
-        windows = {
-          preview=true,
-          width_preview =  70, -- adjusts dynamically or set to a fixed integer like 40
-        },
-        mappings = {
-          go_in = "<C-l>",
-          go_in_plus = "<C-L>",
-          go_out = "<C-h>",
-          go_out_plus = "<C-H>",
-        }
-      })
-    end
-  },
+  -- {
+  --   'echasnovski/mini.files',
+  --   config = function()
+  --     require("mini.files").setup({
+  --       options = {
+  --         use_as_default_explorer = false
+  --       },
+  --       windows = {
+  --         preview=true,
+  --         width_preview =  70, -- adjusts dynamically or set to a fixed integer like 40
+  --       },
+  --       mappings = {
+  --         go_in = "<C-l>",
+  --         go_in_plus = "<C-L>",
+  --         go_out = "<C-h>",
+  --         go_out_plus = "<C-H>",
+  --       }
+  --     })
+  --   end
+  -- },
   {
     'echasnovski/mini.sessions',
     dependencies = {  'jedi-knights/yaml.nvim' },
