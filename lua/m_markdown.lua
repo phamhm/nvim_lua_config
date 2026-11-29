@@ -6,6 +6,77 @@ local function opts(desc_text, bufnr)
   return {desc="Markdown "..desc_text, buffer = bufnr or true, noremap = false, silent = true}
 end
 
+local help = function(cmd)
+  return function()
+    vim.cmd('h '..cmd)
+  end
+end
+
+local mkdn_commands = {
+  { text = 'MkdnEnter', fn = help('MkdnEnter') },
+  { text = 'MkdnNextLink', fn = help('MkdnNextLink') },
+  { text = 'MkdnPrevLink', fn = help('MkdnPrevLink') },
+  { text = 'MkdnNextHeading', fn = help('MkdnNextHeading') },
+  { text = 'MkdnPrevHeading', fn = help('MkdnPrevHeading') },
+  { text = 'MkdnNextHeadingSame', fn = help('MkdnNextHeadingSame') },
+  { text = 'MkdnPrevHeadingSame', fn = help('MkdnPrevHeadingSame') },
+  { text = 'MkdnGoBack', fn = help('MkdnGoBack') },
+  { text = 'MkdnGoForward', fn = help('MkdnGoForward') },
+  { text = 'MkdnCreateLink', fn = help('MkdnCreateLink') },
+  { text = 'MkdnCreateLinkFromClipboard', fn = help('MkdnCreateLinkFromClipboard') },
+  { text = 'MkdnCreateFootnote', fn = help('MkdnCreateFootnote') },
+  { text = 'MkdnRenumberFootnotes', fn = help('MkdnRenumberFootnotes') },
+  { text = 'MkdnRefreshFootnotes', fn = help('MkdnRefreshFootnotes') },
+  { text = 'MkdnFollowLink', fn = help('MkdnFollowLink') },
+  { text = 'MkdnDestroyLink', fn = help('MkdnDestroyLink') },
+  { text = 'MkdnTagSpan', fn = help('MkdnTagSpan') },
+  { text = 'MkdnMoveSource', fn = help('MkdnMoveSource') },
+  { text = 'MkdnDeadLinks', fn = help('MkdnDeadLinks') },
+  { text = 'MkdnBacklinks', fn = help('MkdnBacklinks') },
+  { text = 'MkdnBacklinksRefresh', fn = help('MkdnBacklinksRefresh') },
+  { text = 'MkdnYankAnchorLink', fn = help('MkdnYankAnchorLink') },
+  { text = 'MkdnYankFileAnchorLink', fn = help('MkdnYankFileAnchorLink') },
+  { text = 'MkdnIncreaseHeading', fn = help('MkdnIncreaseHeading') },
+  { text = 'MkdnDecreaseHeading', fn = help('MkdnDecreaseHeading') },
+  { text = 'MkdnIncreaseHeadingOp', fn = help('MkdnIncreaseHeadingOp') },
+  { text = 'MkdnDecreaseHeadingOp', fn = help('MkdnDecreaseHeadingOp') },
+  { text = 'MkdnToggleToDo', fn = help('MkdnToggleToDo') },
+  { text = 'MkdnSortToDoList', fn = help('MkdnSortToDoList') },
+  { text = 'MkdnUpdateNumbering', fn = help('MkdnUpdateNumbering') },
+  { text = 'MkdnChangeListType', fn = help('MkdnChangeListType') },
+  { text = 'MkdnNewListItem', fn = help('MkdnNewListItem') },
+  { text = 'MkdnNewListItemBelowInsert', fn = help('MkdnNewListItemBelowInsert') },
+  { text = 'MkdnNewListItemAboveInsert', fn = help('MkdnNewListItemAboveInsert') },
+  { text = 'MkdnExtendList', fn = help('MkdnExtendList') },
+  { text = 'MkdnTable', fn = help('MkdnTable') },
+  { text = 'MkdnTableFormat', fn = help('MkdnTableFormat') },
+  { text = 'MkdnTableNextCell', fn = help('MkdnTableNextCell') },
+  { text = 'MkdnTablePrevCell', fn = help('MkdnTablePrevCell') },
+  { text = 'MkdnTableCellNewLine', fn = help('MkdnTableCellNewLine') },
+  { text = 'MkdnTableNextRow', fn = help('MkdnTableNextRow') },
+  { text = 'MkdnTablePrevRow', fn = help('MkdnTablePrevRow') },
+  { text = 'MkdnTableNewRowBelow', fn = help('MkdnTableNewRowBelow') },
+  { text = 'MkdnTableNewRowAbove', fn = help('MkdnTableNewRowAbove') },
+  { text = 'MkdnTableNewColAfter', fn = help('MkdnTableNewColAfter') },
+  { text = 'MkdnTableNewColBefore', fn = help('MkdnTableNewColBefore') },
+  { text = 'MkdnTableDeleteRow', fn = help('MkdnTableDeleteRow') },
+  { text = 'MkdnTableDeleteCol', fn = help('MkdnTableDeleteCol') },
+  { text = 'MkdnTableAlignLeft', fn = help('MkdnTableAlignLeft') },
+  { text = 'MkdnTableAlignRight', fn = help('MkdnTableAlignRight') },
+  { text = 'MkdnTableAlignCenter', fn = help('MkdnTableAlignCenter') },
+  { text = 'MkdnTableAlignDefault', fn = help('MkdnTableAlignDefault') },
+  { text = 'MkdnTablePaste', fn = help('MkdnTablePaste') },
+  { text = 'MkdnTableFromSelection', fn = help('MkdnTableFromSelection') },
+  { text = 'MkdnIndentListItem', fn = help('MkdnIndentListItem') },
+  { text = 'MkdnDedentListItem', fn = help('MkdnDedentListItem') },
+  { text = 'MkdnTab', fn = help('MkdnTab') },
+  { text = 'MkdnSTab', fn = help('MkdnSTab') },
+  { text = 'MkdnFoldSection', fn = help('MkdnFoldSection') },
+  { text = 'MkdnUnfoldSection', fn = help('MkdnUnfoldSection') },
+  { text = 'MkdnCleanConfig', fn = help('MkdnCleanConfig') },
+  { text = 'Mkdnflow', fn = help('Mkdnflow') },
+}
+
 return {
   { -- https://github.com/hakonharnes/img-clip.nvim
     "HakonHarnes/img-clip.nvim",
@@ -75,7 +146,11 @@ return {
             vim.api.nvim_put(lines, "l", true, false)
           end, opts("markdown quote from register @+", bufnr))
 
-          map("n", "<leader>m:", ":Mkdn", opts( "open command for mkdn" ))
+          map("n", "<leader>m?", 
+            function() 
+              F.menu_commands(mkdn_commands, "Mkdn Flow Commands", "")
+            end,
+            opts( "open help file for mkdn flow" ))
 
           map("n", "gF", function()
             local line = vim.api.nvim_get_current_line()
