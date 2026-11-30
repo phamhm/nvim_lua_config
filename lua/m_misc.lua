@@ -1,15 +1,5 @@
 local F = require("utils.functions")
 
-local function multicursor_count()
-  local ns = vim.api.nvim_create_namespace('nvim.multicursor')
-  local mc_count = #vim.api.nvim_buf_get_extmarks(0, ns, 0, -1, {})
-  if mc_count>0 then
-    return string.format("[MC Count:%sx]", mc_count)
-  else
-    return ""
-  end
-end
-
 vim.api.nvim_set_hl(0, "FlashLabel", { fg = "red",  bold = true })
 return {
   -- {'easymotion/vim-easymotion'},
@@ -98,9 +88,6 @@ return {
             'branch',
             'diff',
             'diagnostics',
-            {
-              multicursor_count,
-            },
           },
           lualine_x = { },
           lualine_y = { }, -- saved 'progress'
