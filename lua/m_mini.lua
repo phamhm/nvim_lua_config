@@ -156,14 +156,14 @@ local m_mini = {
       })
     end,
   },
-  {
-    'nvim-mini/mini.cmdline',
-    config = function()
-      require('mini.cmdline').setup({})
-      F.map('c', '<C-j>', F.fn_feedkey("<C-n>"), { expr = true, desc = 'Next history / completion' })
-      F.map('c', '<C-k>', F.fn_feedkey("<C-p>"), { expr = true, desc = 'Prev history / completion' })
-    end,
-  },
+  -- {
+  --   'nvim-mini/mini.cmdline',
+  --   config = function()
+  --     require('mini.cmdline').setup({})
+  --     F.map('c', '<C-j>', F.fn_feedkey("<C-n>"), { expr = true, desc = 'Next history / completion' })
+  --     F.map('c', '<C-k>', F.fn_feedkey("<C-p>"), { expr = true, desc = 'Prev history / completion' })
+  --   end,
+  -- },
   {
     'nvim-mini/mini-git',
     version = '*', -- Use main or stable branch

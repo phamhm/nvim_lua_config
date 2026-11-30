@@ -64,7 +64,9 @@ local options = {
   undofile       = true,
   -- undodir        = "" -- <- set where undo history is stored
   undodir        = vim.fn.expand("~/.local/share/undodir/"),
-  guicursor      = "n-v-sm:block,t-i-c-ci-ve:ver25,r-cr-o:hor20"
+  guicursor      = "n-v-sm:block,t-i-c-ci-ve:ver25,r-cr-o:hor20",
+  wildoptions    = 'pum',
+  wildmode       = 'noselect:lastused,full'
 }
 for k, v in pairs(options) do
   vim.opt[k] = v
@@ -107,3 +109,18 @@ end
 vim.opt.foldtext = "v:lua.my_fold_text()"
 -- Clean up trailing filler characters so they don't overwrite your custom text
 vim.opt.fillchars:append({ fold = " " })
+
+
+-- Show completion in a vertical popup menu instead of a horizontal bar
+
+-- Automatically trigger the completion menu as you type
+vim.api.nvim_create_autocmd('CmdlineChanged', {
+  group = vim.api.nvim_create_augroup("CmdlineChanged", { clear = true }),
+  pattern = { ':', '/', '?' },
+  callback = function()
+    vim.fn.wildtrigger()
+    F.map('c', '<C-j>', F.fn_feedkey("<C-n>"), { expr = true, desc = 'Next history / completion' })
+    F.map('c', '<C-k>', F.fn_feedkey("<C-p>"), { expr = true, desc = 'Prev history / completion' })
+  end,
+})
+
