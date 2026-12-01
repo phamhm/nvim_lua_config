@@ -754,8 +754,7 @@ map("n", "<C-x><C-r>",
   F.save_bufs_then_act(vim.cmd.restart),
   {desc = "restart nvim"})
 
-map("n", "<C-x><C-d>", function()
-  Snacks.bufdelete.invisible()
+local function delete_non_root_buf()
   local session_dir, _, session_note_path = F.get_session_info()
 
   local root_dir = F.get_root()
@@ -767,15 +766,20 @@ map("n", "<C-x><C-d>", function()
     return
   end
 
-  local active_bufs = vim.tbl_filter(function(buf)
-    return vim.api.nvim_buf_is_loaded(buf) and vim.bo[buf].buflisted
-  end, vim.api.nvim_list_bufs())
-
-  for _, bufnr in ipairs(active_bufs) do
-    local buf_path =vim.api.nvim_buf_get_name(bufnr)
-    if vim.uv.fs_stat(buf_path) and buf_path ~= session_note_path and not vim.startswith(buf_path, root_dir) then
+  local deleted_bufs = vim.iter(vim.api.nvim_list_bufs())
+    :filter(function(bufnr) return vim.bo[bufnr].buflisted end)
+    :filter(function(bufnr)
+      local buf_path = vim.api.nvim_buf_get_name(bufnr)
+      return vim.uv.fs_stat(buf_path) and buf_path ~= session_note_path and not vim.startswith(buf_path, root_dir)
+    end)
+    :map(function(bufnr)
+      local buf_path = vim.api.nvim_buf_get_name(bufnr)
       Snacks.bufdelete({buf = bufnr, wipe = true})
-      F.NOTIFY("Deleted "..string.format("%d %s", bufnr, buf_path))
-    end
+      return "Deleted Buffer "..string.format("%d %s", bufnr, buf_path)
+    end):totable()
+  if #deleted_bufs>0 then
+    F.NOTIFY(deleted_bufs)
   end
-end, {desc = "delete non root buffers"})
+end
+
+map("n", "<C-x><C-d>", F.save_bufs_then_act(delete_non_root_buf), {desc = "delete non root buffers"})
