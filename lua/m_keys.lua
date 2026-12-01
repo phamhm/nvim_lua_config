@@ -245,13 +245,13 @@ local function m_paste()
     local clipboard_val = vim.trim( vim.fn.getreg('+') )
     if vim.bo.filetype == "markdown" and vim.startswith(clipboard_val, "http") then
       vim.cmd("MkdnCreateLinkFromClipboard")
-      return 
+      return
     end
     local lines = vim.split(clipboard_val, '[\r\n]+', {})
 
     if #lines>1 then
       vim.api.nvim_put(lines, "l", false, true)
-    else 
+    else
       vim.api.nvim_put(lines, "c", false, true)
     end
 
@@ -754,18 +754,27 @@ map("n", "<C-x><C-r>",
   F.save_bufs_then_act(vim.cmd.restart),
   {desc = "restart nvim"})
 
-map("n", "<C-x><C-d>", function() 
+map("n", "<C-x><C-d>", function()
+  Snacks.bufdelete.invisible()
+  local session_dir, _, session_note_path = F.get_session_info()
+
   local root_dir = F.get_root()
   if not root_dir or root_dir == "" then
     F.WARN("root dir not found")
     return
+  elseif vim.uv.fs_stat(root_dir).type ~= "directory" then
+    F.WARN("root isn't a dir, not delete buffers:" .. root_dir)
+    return
   end
-  Snacks.bufdelete.invisible()
-  local deleted_bufs = {}
-  for _, bufnr in ipairs(vim.api.nvim_list_bufs()) do
-    local buf_path =vim.api.nvim_buf_get_name(bufnr) 
-    if vim.uv.fs_stat(buf_path) and not vim.startswith(buf_path, root_dir) then
-      Snacks.bufdelete(bufnr)
+
+  local active_bufs = vim.tbl_filter(function(buf)
+    return vim.api.nvim_buf_is_loaded(buf) and vim.bo[buf].buflisted
+  end, vim.api.nvim_list_bufs())
+
+  for _, bufnr in ipairs(active_bufs) do
+    local buf_path =vim.api.nvim_buf_get_name(bufnr)
+    if vim.uv.fs_stat(buf_path) and buf_path ~= session_note_path and not vim.startswith(buf_path, root_dir) then
+      Snacks.bufdelete({buf = bufnr, wipe = true})
       F.NOTIFY("Deleted "..string.format("%d %s", bufnr, buf_path))
     end
   end
