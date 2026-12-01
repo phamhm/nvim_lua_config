@@ -50,7 +50,7 @@ map('n', '<leader>ws',
   ,{desc = "select a window to swap"})
 
 map({'n', 'i', 'v'}, '<C-s>', "<Esc><cmd>write<cr>" ,{silent = true, desc="save buffer"})
-map('n', F.alt_key("<%s-s>"), F.save_bufs_then_act(vim.cmd.write),{silent = true, desc="save buffers"})
+map('n', '<C-x><C-s>', F.save_bufs_then_act(vim.cmd.write),{silent = true, desc="save buffers"})
 
 local function cleanup_buffer()
   vim.cmd.stopinsert()
@@ -754,4 +754,19 @@ map("n", "<C-x><C-r>",
   F.save_bufs_then_act(vim.cmd.restart),
   {desc = "restart nvim"})
 
-map("n", "<C-;>", vim.lsp.buf.rename , {desc = "lsp buf rename shortcut"})
+map("n", "<C-x><C-d>", function() 
+  local root_dir = F.get_root()
+  if not root_dir or root_dir == "" then
+    F.WARN("root dir not found")
+    return
+  end
+  Snacks.bufdelete.invisible()
+  local deleted_bufs = {}
+  for _, bufnr in ipairs(vim.api.nvim_list_bufs()) do
+    local buf_path =vim.api.nvim_buf_get_name(bufnr) 
+    if vim.uv.fs_stat(buf_path) and not vim.startswith(buf_path, root_dir) then
+      Snacks.bufdelete(bufnr)
+      F.NOTIFY("Deleted "..string.format("%d %s", bufnr, buf_path))
+    end
+  end
+end, {desc = "delete non root buffers"})
