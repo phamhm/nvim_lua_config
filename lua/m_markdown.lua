@@ -175,9 +175,10 @@ return {
 
               local levels = vim.v.count
               local fn = function(heading)
-                vim.ui.input({prompt = "Enter a line: ", default = string.rep("#", levels) .. " "}, function(new_header)
+                local default = levels > 0 and string.rep("#", levels) .. " " or ""
+                vim.ui.input({prompt = "Enter a line: ", default = default}, function(new_header)
                   if new_header and new_header ~= "" then
-                    vim.api.nvim_buf_set_lines(0, heading.end_line, heading.end_line, false, {new_header, ""})
+                    vim.api.nvim_buf_set_lines(0, heading.end_line, heading.end_line, false, {"", new_header, ""})
                     vim.api.nvim_win_set_cursor(0, {heading.end_line+1, 0})
                   end
                 end)

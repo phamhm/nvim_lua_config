@@ -755,6 +755,7 @@ map("n", "<C-x><C-r>",
   {desc = "restart nvim"})
 
 local function delete_non_root_buf()
+  vim.cmd.fclose()
   local session_dir, _, session_note_path = F.get_session_info()
   if not session_dir then
     F.WARN("Not in a session")
