@@ -499,6 +499,7 @@ map({"n", "t"}, "<C-/>", function()
     return vim.bo[bufnr].buftype == 'terminal' or vim.startswith(name, "term:")
   end, vim.api.nvim_list_bufs())
 
+  local set_split_blow = false
   if #terminal_bufs > 1 then
     F.WARN(string.format("Too many term bufs: %s. Close all", #terminal_bufs))
     vim.iter(terminal_bufs):each(function(bufnr)
@@ -514,15 +515,19 @@ map({"n", "t"}, "<C-/>", function()
       -- buffer is hidden. open a new window and bring the buffer out.
       vim.cmd.vsplit()
       vim.api.nvim_win_set_buf(0, bufnr)
+      set_split_blow = true
     end
   else -- no terminal buffer found
+    set_split_blow = true
     vim.cmd.vsplit()
     vim.cmd.term()
   end
 
   -- only push down if there are more than 1 windows
-  vim.cmd.wincmd("J")
-  vim.api.nvim_win_set_height(0, 10)
+  if set_split_blow then
+    vim.cmd.wincmd("J")
+    vim.api.nvim_win_set_height(0, 10)
+  end
   vim.cmd("startinsert")
 end , {desc = "Toggle terminal"})
 
