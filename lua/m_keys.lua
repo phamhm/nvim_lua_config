@@ -710,7 +710,7 @@ local mini_ai_move = function(search_method, repeat_last)
   end
 end
 map({ 'n', 'x', 'o' }, 'm/', mini_ai_move("next"), {desc = "mini ai move next"})
-map({ 'n', 'x', 'o' }, 'M/', mini_ai_move("prev"), {desc = "mini ai move prev"})
+map({ 'n', 'x', 'o' }, 'm?', mini_ai_move("prev"), {desc = "mini ai move prev"})
 map({ 'n', 'x', 'o' }, 'mm',
   mini_ai_move("next", true),
   { desc = 'treesitter next mini ai start' }
