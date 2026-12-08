@@ -598,7 +598,7 @@ end
 function F.pick_win_action(action)
   return function()
     vim.cmd("fclose!")
-
+    local current_winid = vim.api.nvim_get_current_win()
     local fn = nil
     if type(action) == "function" then
       fn = action
@@ -644,7 +644,11 @@ function F.pick_win_action(action)
         zindex = 250,
       })
       -- Apply high-visibility styling
-      vim.api.nvim_set_option_value("winhl", "Normal:Search,FloatBorder:Search", { win = float_win })
+      if current_winid == win then
+        vim.api.nvim_set_option_value("winhl", "Normal:Comment,FloatBorder:Comment", { win = float_win })
+      else
+        vim.api.nvim_set_option_value("winhl", "Normal:@comment.todo,FloatBorder:@comment.todo", { win = float_win })
+      end
       table.insert(floats, { win = float_win, buf = buf })
     end
     -- 3. Force a screen redraw so the floating numbers appear before blocking for input
