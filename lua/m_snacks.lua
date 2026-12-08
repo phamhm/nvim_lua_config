@@ -638,7 +638,13 @@ local m_snacks = {
           enter = true,
         })
       end, desc = "File Explorer" },
-    -- { "<C-e>", function() Snacks.explorer.reveal() end, desc = "File Explorer Reveal" },
+    { "<C-x><C-.>",
+      function()
+        Snacks.explorer({
+          cwd = F.get_root(),
+          enter = true,
+        })
+      end, desc = "Root File Explorer" },
     { "<leader>f/", function() Snacks.picker.lines({layout = {hidden = {"preview"}}}) end, desc = "snacks picker lines" },
     { "<leader>ft", m_todo_from_root, desc = "find todo from root" },
     { "<leader>fk",function() Snacks.picker.keymaps({layout = {hidden = {"preview"}}}) end,desc = "keymaps" },
