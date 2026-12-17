@@ -49,7 +49,14 @@ map('n', '<leader>ws',
   end
   ,{desc = "select a window to swap"})
 
-map({'n', 'i', 'v'}, '<C-s>', "<Esc><cmd>write<cr>" ,{silent = true, desc="save buffer"})
+map({ "i", "v", "n"}, "<C-s>",
+  function()
+    vim.cmd("fclose!")
+    vim.cmd.stopinsert()
+    vim.cmd('nohlsearch')
+    vim.cmd.write()
+  end, {noremap = true, desc="Esc and call no highlight"})
+
 map('n', '<C-x><C-s>', F.save_bufs_then_act(vim.cmd.write),{silent = true, desc="save buffers"})
 
 local function cleanup_buffer()
@@ -94,12 +101,6 @@ map('v', F.alt_key("<C-%s-k>"), ":m '<-2<CR>gv=gv", { silent = true, desc="move 
 -- map("v", "<leader>tc", ":'<,'>m /^# Capture$/ <CR>")
 -- map("n", "<leader>tc", ":m /^# Capture$/ <CR>")
 
-map({ "i", "v", "s", "n"}, "<C-c>",
-  function()
-    vim.cmd("fclose!")
-    F.m_feedkey("<Esc>")
-    vim.cmd('nohlsearch')
-  end, {noremap = true, desc="Esc and call no highlight"})
 
 -- shortcut to query
 local function query(query_url)
